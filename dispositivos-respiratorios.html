@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#163a4a">
+<meta name="theme-color" content="#f5f7f9">
 <style>
 :root{
   --bg:#f5f7f9; --surface:#ffffff; --surface-2:#e8f2f5; --ink:#17232b; --muted:#64727a; --line:#d9e2e7;
@@ -18,29 +18,28 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-h1,h2,h3,.brand b,.tile b,.dev b,.hit b{font-family:Manrope,Inter,system-ui,sans-serif;letter-spacing:-.02em}
-button{font:inherit;color:inherit}
+h1,h2,h3,button{font:inherit;color:inherit}
 .wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--petrol)}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--petrol);color:#fff;box-shadow:0 2px 10px rgba(22,58,74,.18)}
-.top .row{display:flex;align-items:center;gap:10px;min-height:58px}
-.home-link{color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 12px;white-space:nowrap;flex:none}
-.home-link:hover{background:rgba(255,255,255,.2)}
-.back{border:0;background:rgba(255,255,255,.14);color:#fff;width:40px;height:40px;border-radius:12px;font-size:22px;cursor:pointer;display:none;flex:none}
-.back:focus-visible,.tile:focus-visible,.dev:focus-visible,.zoom:focus-visible,.hit:focus-visible,input:focus-visible,.crumb a:focus-visible,.home-link:focus-visible{outline:3px solid #7cc4d6;outline-offset:2px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
-.brand img{height:30px;width:auto;flex:none;background:#fff;border-radius:8px;padding:3px}
-.brand b{font-size:16px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;color:#fff}
-.brand small{display:block;color:#bcd3dc;font-weight:500;font-size:12px;font-family:Inter,system-ui,sans-serif;letter-spacing:0}
-.search{padding:0 0 12px}
-.search input{width:100%;padding:12px 14px 12px 42px;border-radius:12px;border:1px solid transparent;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364727a' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-4-4'/></svg>") no-repeat 13px 50%;color:var(--ink);font-size:16px}
-main{padding:20px 0 40px}
-h1{font-size:23px;margin:4px 0 4px;color:var(--petrol)}
+.pagehead{padding-top:26px}
+.navrow{margin:0 0 12px}
+.navbtn{display:inline-block;border:1px solid #c8d0db;background:#fff;color:#000;border-radius:12px;padding:9px 12px;cursor:pointer;font:600 13.3px Arial,sans-serif;text-decoration:none}
+.navbtn:hover{background:#f6f9fa}
+#back{display:none}
+.navbtn:focus-visible,.tile:focus-visible,.dev:focus-visible,.zoom:focus-visible,.hit:focus-visible,input:focus-visible,.crumb a:focus-visible{outline:3px solid #7cc4d6;outline-offset:2px}
+.hub-head{display:flex;align-items:center;gap:16px;padding:22px;border:1px solid #d6e4ef;border-radius:17px;background:linear-gradient(120deg,#edf4fb,#f4f8fc);margin-bottom:14px}
+.hub-icon{display:grid;place-items:center;flex:0 0 54px;height:54px;font-size:24px;background:#fff;border:1px solid #dce7f1;border-radius:15px}
+.hub-head h2{margin:0;color:#244568;font-size:27px;line-height:1.25;font-weight:800}
+.hub-head p{margin:7px 0 0;color:#60768b;font-size:14px;line-height:1.5}
+@media(max-width:760px){.hub-head{padding:18px 15px;gap:12px}.hub-head h2{font-size:25px}.hub-head p{font-size:13px}.hub-icon{flex-basis:46px;height:46px;font-size:21px}}
+.search{padding:0}
+.search input{width:100%;padding:12px 14px 12px 42px;border-radius:12px;border:1px solid #c9dde3;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364727a' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-4-4'/></svg>") no-repeat 13px 50%;color:var(--ink);font-size:16px}
+main{padding:16px 0 40px}
+h1{font-weight:800;font-size:23px;margin:4px 0 4px;color:var(--petrol)}
 .lead{color:var(--muted);margin:0 0 16px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
-.tile{text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:17px;padding:16px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
-.tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:#b8cbd3;border-top-color:var(--blue)}
+.tile{text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:17px;padding:16px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:#b8cbd3}
 .tile b{font-size:16px;line-height:1.25;color:var(--petrol)}
 .tile span{font-size:12px;color:var(--muted);font-weight:600}
 .list{display:grid;gap:10px}
@@ -83,20 +82,18 @@ h1{font-size:23px;margin:4px 0 4px;color:var(--petrol)}
 .lb img{display:block;width:100%;height:auto;margin:auto;max-width:none}
 .lb.big img{width:230%}
 @media(min-width:900px){.lb img{width:auto;max-width:100%;max-height:100%;margin:0 auto}.lb.big img{max-width:none;max-height:none;width:200%}}
-@media print{header.top,.lb{display:none}.step{break-inside:avoid}}
+@media print{.navrow,.lb{display:none}.step{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="row">
-      <button class="back" id="back" aria-label="Volver">‹</button>
-      <div class="brand"><img src="assets/dispositivos/logo-uci.png" alt="UCI HUM"><b>Dispositivos ventilatorios en UCI<small>Guía rápida de material y montaje</small></b></div>
-      <a class="home-link" href="index.html">← Portada</a>
-    </div>
-    <div class="search" id="searchbox"><input id="q" type="search" placeholder="Buscar: Airvo, Carina, filtro, Hersill…" aria-label="Buscar" autocomplete="off"></div>
-  </div>
-</header>
+<div class="wrap pagehead">
+  <div class="navrow"><a class="navbtn" id="portada" href="index.html">← Portada</a><button class="navbtn" id="back" type="button">← Volver</button></div>
+  <section class="hub-head" id="hubhead">
+    <div class="hub-icon" aria-hidden="true">🫁</div>
+    <div><h2>Dispositivos respiratorios</h2><p>Guía rápida de material y montaje de dispositivos ventilatorios en UCI.</p></div>
+  </section>
+  <div class="search" id="searchbox"><input id="q" type="search" placeholder="Buscar: Airvo, Carina, filtro, Hersill…" aria-label="Buscar" autocomplete="off"></div>
+</div>
 <main class="wrap" id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
   <div class="bar"><span id="lbt"></span><button id="lbz">Ampliar</button><button id="lbc">Cerrar ✕</button></div>
@@ -188,20 +185,20 @@ S.forEach(s=>s.dev.forEach(d=>{
 }));
 
 function home(){
-  $('#back').style.display='none'; $('#searchbox').style.display='';
+  $('#back').style.display='none';$('#portada').style.display=''; $('#searchbox').style.display='';$('#hubhead').style.display='';
   app.innerHTML=`<h1>¿Qué necesitas montar?</h1><p class="lead">Elige el tipo de soporte o busca el dispositivo. Cada ficha muestra el material y el montaje.</p>
   <div class="grid">${S.map(s=>`<button class="tile ${s.rec?'rec':''}" data-go="#${s.id}"><b>${esc(s.t)}</b><span>${s.dev.length>1?s.dev.length+' opciones':'Ver'}</span></button>`).join('')}</div><p class="credit">Guía elaborada por Paco Arroyo · Contenido de la presentación «Tema 6» de la UCI del HUVM</p>`;
 }
 function section(id){
   const s=sec(id); if(!s) return home();
-  $('#back').style.display='block'; $('#searchbox').style.display='none';
+  $('#back').style.display='inline-block';$('#portada').style.display='none'; $('#searchbox').style.display='none';$('#hubhead').style.display='none';
   app.innerHTML=`<p class="crumb"><a href="#inicio">Inicio</a></p><h1>${esc(s.t)}</h1><p class="lead">Elige el dispositivo.</p>
   <div class="list">${s.dev.map(d=>`<button class="dev" data-go="#${d.id}"><img loading="lazy" src="${IMG[d.steps[0].img]}" alt=""><span><b>${esc(d.t)}</b><small>${d.steps.length>1?d.steps.length+' pasos':'1 ficha'}</small></span><span class="go">›</span></button>`).join('')}</div>`;
   if(s.dev.length===1) location.replace(`#${s.dev[0].id}`);
 }
 function device(sid,did){
   const s=sec(sid), d=s&&s.dev.find(x=>x.id===did); if(!d) return home();
-  $('#back').style.display='block'; $('#searchbox').style.display='none';
+  $('#back').style.display='inline-block';$('#portada').style.display='none'; $('#searchbox').style.display='none';$('#hubhead').style.display='none';
   const multi=d.steps.length>1;
   app.innerHTML=`<p class="crumb"><a href="#inicio">Inicio</a> › <a href="#${s.id}">${esc(s.t)}</a></p><h1>${esc(d.t)}</h1>
   ${d.steps.map((st,i)=>`<section class="step"><h2>${multi?`<span class="pill">${i+1}/${d.steps.length}</span>`:''}${esc(st.t)}</h2>
@@ -212,7 +209,7 @@ function results(q){
   const n=norm(q.trim()); if(!n) return home();
   const words=n.split(/\s+/);
   const r=idx.filter(x=>words.every(w=>x.hay.includes(w)));
-  $('#back').style.display='none';
+  $('#back').style.display='none';$('#portada').style.display='';
   app.innerHTML=`<h1>${r.length} resultado${r.length===1?'':'s'}</h1>`+(r.length?`<div class="list">${r.map(x=>`<button class="hit" data-go="#${x.d.id}"><b>${esc(x.d.t)}</b><small>${esc(x.s.t)}</small></button>`).join('')}</div>`:`<p class="empty">Nada con “${esc(q)}”. Prueba con otra palabra (p. ej. «filtro», «Carina», «Hersill»).</p>`);
 }
 function route(){
