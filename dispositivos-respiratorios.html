@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dispositivos respiratorios · UCI HUVM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f5f7f9">
+<style>
+:root{
+  --bg:#f5f7f9; --surface:#ffffff; --surface-2:#e8f2f5; --ink:#17232b; --muted:#64727a; --line:#d9e2e7;
+  --petrol:#163a4a; --blue:#246b82; --navy:#163a4a; --navy-ink:#ffffff; --teal:#246b82; --accent-soft:#e8f2f5;
+  --warn:#fff4cc; --warn-ink:#5c4400; --warn-line:#e0a100;
+  --shadow:0 7px 22px rgba(22,58,74,.06); --shadow-hover:0 10px 30px rgba(22,58,74,.1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,button{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.pagehead{padding-top:26px}
+.navrow{margin:0 0 12px}
+.navbtn{display:inline-block;border:1px solid #c8d0db;background:#fff;color:#000;border-radius:12px;padding:9px 12px;cursor:pointer;font:600 13.3px Arial,sans-serif;text-decoration:none}
+.navbtn:hover{background:#f6f9fa}
+#back{display:none}
+.navbtn:focus-visible,.tile:focus-visible,.dev:focus-visible,.zoom:focus-visible,.hit:focus-visible,input:focus-visible,.crumb a:focus-visible{outline:3px solid #7cc4d6;outline-offset:2px}
+.hub-head{display:flex;align-items:center;gap:16px;padding:22px;border:1px solid #d6e4ef;border-radius:17px;background:linear-gradient(120deg,#edf4fb,#f4f8fc);margin-bottom:14px}
+.hub-icon{display:grid;place-items:center;flex:0 0 54px;height:54px;font-size:24px;background:#fff;border:1px solid #dce7f1;border-radius:15px}
+.hub-head h2{margin:0;color:#244568;font-size:27px;line-height:1.25;font-weight:800}
+.hub-head p{margin:7px 0 0;color:#60768b;font-size:14px;line-height:1.5}
+@media(max-width:760px){.hub-head{padding:18px 15px;gap:12px}.hub-head h2{font-size:25px}.hub-head p{font-size:13px}.hub-icon{flex-basis:46px;height:46px;font-size:21px}}
+.search{padding:0}
+.search input{width:100%;padding:12px 14px 12px 42px;border-radius:12px;border:1px solid #c9dde3;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364727a' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-4-4'/></svg>") no-repeat 13px 50%;color:var(--ink);font-size:16px}
+main{padding:16px 0 40px}
+h1{font-weight:800;font-size:23px;margin:4px 0 4px;color:var(--petrol)}
+.lead{color:var(--muted);margin:0 0 16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.tile{text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:17px;padding:16px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:#b8cbd3}
+.tile b{font-size:16px;line-height:1.25;color:var(--petrol)}
+.tile span{font-size:12px;color:var(--muted);font-weight:600}
+.list{display:grid;gap:10px}
+.dev{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:15px;padding:10px;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s ease,box-shadow .15s ease}
+.dev:hover{border-color:#b8cbd3;box-shadow:var(--shadow-hover)}
+.dev img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:none;background:var(--surface-2)}
+.dev b{display:block;font-size:16px;color:var(--petrol)}
+.dev small{color:var(--muted);font-size:12px}
+.dev .go{margin-left:auto;color:var(--blue);font-size:22px}
+.crumb{font-size:13px;color:var(--muted);margin:0 0 4px}
+.crumb a{color:var(--blue);text-decoration:none;font-weight:700}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:17px;margin:0 0 16px;overflow:hidden;box-shadow:var(--shadow)}
+.step h2{font-size:15px;margin:0;padding:13px 14px 0;color:var(--petrol);font-weight:700}
+.zoom{display:block;width:100%;border:0;background:none;padding:10px;cursor:zoom-in;position:relative}
+.zoom img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.zoom i{position:absolute;right:20px;bottom:20px;background:rgba(22,58,74,.85);color:#fff;font-style:normal;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px}
+.mat{padding:2px 14px 12px}
+.mat h3,.txt h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 8px;font-family:Inter,system-ui,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{background:var(--surface-2);color:var(--petrol);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700}
+.key{margin:0 14px 14px;background:var(--warn);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:13px;padding:10px 14px}
+.key h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;font-family:Inter,system-ui,sans-serif}
+.key ul{margin:0;padding-left:20px}
+.key li{margin:2px 0;font-size:14px}
+.txt{padding:0 14px 14px;font-size:15px}
+.txt p{margin:0 0 8px}
+.txt .sub{font-weight:700;margin-top:10px;color:var(--petrol)}
+.pill{display:inline-block;background:var(--surface-2);color:var(--blue);padding:2px 9px;border-radius:99px;font-size:12px;font-weight:800;margin-right:6px}
+.hit{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;cursor:pointer;box-shadow:var(--shadow)}
+.hit b{display:block;color:var(--petrol)}
+.hit small{color:var(--muted)}
+.empty{color:var(--muted);padding:24px 0;text-align:center}
+.credit{margin:28px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,26,33,.95);display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb .bar{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px));color:#fff}
+.lb .bar span{flex:1;font-size:14px;opacity:.85}
+.lb button{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:15px}
+.lb .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.lb img{display:block;width:100%;height:auto;margin:auto;max-width:none}
+.lb.big img{width:230%}
+@media(min-width:900px){.lb img{width:auto;max-width:100%;max-height:100%;margin:0 auto}.lb.big img{max-width:none;max-height:none;width:200%}}
+@media print{.navrow,.lb{display:none}.step{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap pagehead">
+  <div class="navrow"><a class="navbtn" id="portada" href="index.html">← Portada</a><button class="navbtn" id="back" type="button">← Volver</button></div>
+  <section class="hub-head" id="hubhead">
+    <div class="hub-icon" aria-hidden="true">🫁</div>
+    <div><h2>Dispositivos respiratorios</h2><p>Guía rápida de material y montaje de dispositivos ventilatorios en UCI.</p></div>
+  </section>
+  <div class="search" id="searchbox"><input id="q" type="search" placeholder="Buscar: Airvo, Carina, filtro, Hersill…" aria-label="Buscar" autocomplete="off"></div>
+</div>
+<main class="wrap" id="app"></main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <div class="bar"><span id="lbt"></span><button id="lbz">Ampliar</button><button id="lbc">Cerrar ✕</button></div>
+  <div class="sc"><img id="lbi" alt=""></div>
+</div>
+
+<script src="dispositivos-data.js"></script>
+<script>
+/* Contenido tomado literalmente de la presentación "TEMA 6" (Unidad de Cuidados Intensivos del HUVM). */
+const S=window.DISPOSITIVOS.S, IMG=window.DISPOSITIVOS.IMG;
+const $=s=>document.querySelector(s), app=$('#app');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sec=id=>S.find(s=>s.id===id);
+const idx=[];
+S.forEach(s=>s.dev.forEach(d=>{
+  const parts=[s.t,d.t];
+  d.steps.forEach(st=>{parts.push(st.t,...(st.mat||[]),...(st.key||[]),...(st.text||[]))});
+  idx.push({s,d,hay:norm(parts.join(' | '))});
+}));
+
+function home(){
+  $('#back').style.display='none';$('#portada').style.display=''; $('#searchbox').style.display='';$('#hubhead').style.display='';
+  app.innerHTML=`<h1>¿Qué necesitas montar?</h1><p class="lead">Elige el tipo de soporte o busca el dispositivo. Cada ficha muestra el material y el montaje.</p>
+  <div class="grid">${S.map(s=>`<button class="tile ${s.rec?'rec':''}" data-go="#${s.id}"><b>${esc(s.t)}</b><span>${s.dev.length>1?s.dev.length+' opciones':'Ver'}</span></button>`).join('')}</div><p class="credit">Guía elaborada por Paco Arroyo</p>`;
+}
+function section(id){
+  const s=sec(id); if(!s) return home();
+  $('#back').style.display='inline-block';$('#portada').style.display='none'; $('#searchbox').style.display='none';$('#hubhead').style.display='none';
+  app.innerHTML=`<p class="crumb"><a href="#inicio">Inicio</a></p><h1>${esc(s.t)}</h1><p class="lead">Elige el dispositivo.</p>
+  <div class="list">${s.dev.map(d=>`<button class="dev" data-go="#${d.id}"><img loading="lazy" src="${IMG[d.steps[0].img]}" alt=""><span><b>${esc(d.t)}</b><small>${d.steps.length>1?d.steps.length+' pasos':'1 ficha'}</small></span><span class="go">›</span></button>`).join('')}</div>`;
+  if(s.dev.length===1) location.replace(`#${s.dev[0].id}`);
+}
+function device(sid,did){
+  const s=sec(sid), d=s&&s.dev.find(x=>x.id===did); if(!d) return home();
+  $('#back').style.display='inline-block';$('#portada').style.display='none'; $('#searchbox').style.display='none';$('#hubhead').style.display='none';
+  const multi=d.steps.length>1;
+  app.innerHTML=`<p class="crumb"><a href="#inicio">Inicio</a> › <a href="#${s.id}">${esc(s.t)}</a></p><h1>${esc(d.t)}</h1>
+  ${d.steps.map((st,i)=>`<section class="step"><h2>${multi?`<span class="pill">${i+1}/${d.steps.length}</span>`:''}${esc(st.t)}</h2>
+  <button class="zoom" data-zoom="${st.img}" data-t="${esc(st.t)}" aria-label="Ampliar: ${esc(st.t)}"><img src="${IMG[st.img]}" alt="${esc(st.t)}"><i>Ampliar</i></button>
+  </section>`).join('')}`;
+}
+function results(q){
+  const n=norm(q.trim()); if(!n) return home();
+  const words=n.split(/\s+/);
+  const r=idx.filter(x=>words.every(w=>x.hay.includes(w)));
+  $('#back').style.display='none';$('#portada').style.display='';
+  app.innerHTML=`<h1>${r.length} resultado${r.length===1?'':'s'}</h1>`+(r.length?`<div class="list">${r.map(x=>`<button class="hit" data-go="#${x.d.id}"><b>${esc(x.d.t)}</b><small>${esc(x.s.t)}</small></button>`).join('')}</div>`:`<p class="empty">Nada con “${esc(q)}”. Prueba con otra palabra (p. ej. «filtro», «Carina», «Hersill»).</p>`);
+}
+function route(){
+  const h=decodeURIComponent(location.hash.replace(/^#/,''));
+  $('#q').value=''; window.scrollTo(0,0);
+  if(sec(h)) return section(h);
+  for(const s of S){ if(s.dev.some(d=>d.id===h)) return device(s.id,h); }
+  home();
+}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g){location.hash=g.dataset.go;return}
+  const z=e.target.closest('[data-zoom]'); if(z){openLb(z.dataset.zoom,z.dataset.t)}
+});
+$('#back').onclick=()=>{const h=location.hash.replace(/^#/,'');const s=S.find(x=>x.dev.some(d=>d.id===h));location.hash=(s&&s.dev.length>1)?s.id:'inicio'};
+$('#q').addEventListener('input',e=>results(e.target.value));
+/* lightbox */
+const lb=$('#lb');
+function openLb(img,t){$('#lbi').src=IMG[img];$('#lbi').alt=t;$('#lbt').textContent=t;lb.classList.remove('big');$('#lbz').textContent='Ampliar';lb.classList.add('on');$('#lbc').focus()}
+function closeLb(){lb.classList.remove('on')}
+$('#lbc').onclick=closeLb;
+$('#lbz').onclick=()=>{const b=lb.classList.toggle('big');$('#lbz').textContent=b?'Ajustar':'Ampliar'};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+route();
+</script>
+
+</body>
+</html>
