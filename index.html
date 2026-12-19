@@ -636,6 +636,7 @@ header{z-index:1000!important}
 .uci-search-result:focus-visible,#uci-search-clear:focus-visible,#uci-search-more:focus-visible{outline:3px solid #74b6ad;outline-offset:2px}
 .uci-search-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:10px;font-size:19px;background:#edf4f5}
 .uci-search-icon.ecmo,.uci-search-badge.ecmo{background:#e7f0fb;color:#255b9b}
+.uci-search-icon.respiratorio,.uci-search-badge.respiratorio{background:#e8f2f5;color:#163a4a}
 .uci-search-icon.drug,.uci-search-badge.drug{background:#e9f4ee;color:#21664e}
 .uci-search-icon.antibiotic,.uci-search-badge.antibiotic{background:#edf3fc;color:#375b8e}
 .uci-search-icon.nutrition,.uci-search-badge.nutrition{background:#fcf3e5;color:#836024}
@@ -5224,6 +5225,7 @@ window.addEventListener('message',event=>{
   });
 })();
 </script>
+<script src="dispositivos-data.js"></script>
 <script id="uci-home-search-js">
 (function(){
   const search=document.getElementById('uci-search-input');
@@ -5245,7 +5247,8 @@ window.addEventListener('message',event=>{
     compatibility:{label:'Compatibilidad en Y',icon:'🔗',terms:'compatibilidad compatibilidades en y farmaco farmacos'},
     objective:{label:'Objetivos asistenciales',icon:'📋',terms:'objetivo objetivos asistenciales tareas'},
     ecmo:{label:'ECMO',icon:'↻',terms:'ecmo enfermeria'},
-    insulinizacion:{label:'Protocolo',icon:'💉',terms:'insulina insulinizacion insulinoterapia'}
+    insulinizacion:{label:'Protocolo',icon:'💉',terms:'insulina insulinizacion insulinoterapia'},
+    respiratorio:{label:'Dispositivos respiratorios',icon:'🫁',terms:'dispositivo dispositivos respiratorio respiratorios ventilacion montaje material'}
   };
   const singulars={celadores:'celador',farmacos:'farmaco',antibioticos:'antibiotico',nutriciones:'nutricion',telefonos:'telefono',carpetas:'carpeta',extensiones:'extension',suplementos:'suplemento'};
   function normalize(value){
@@ -5327,6 +5330,14 @@ window.addEventListener('message',event=>{
     if(!number)return;
     add({kind:'phone',title,number,detail:'Número interno',target:row});
   });
+  const disp=window.DISPOSITIVOS;
+  if(disp&&Array.isArray(disp.S))disp.S.forEach(section=>section.dev.forEach(device=>{
+    const words=[section.t];
+    device.steps.forEach(step=>words.push(step.t,...(step.mat||[]),...(step.key||[]),...(step.text||[])));
+    add({kind:'respiratorio',title:device.t+(device.t===section.t?'':' · '+section.t),aliases:section.t,bodyText:words.join(' '),
+      detail:'Material y montaje · '+section.t,url:'dispositivos-respiratorios.html#'+device.id});
+  }));
+
   document.querySelectorAll('#drive-list .drive-item').forEach(link=>{
     if(link.querySelector('.drive-video')){
       add({kind:'video',title:text(link.querySelector('.drive-name')),aliases:link.dataset.name||'',detail:'Ver vídeo en Google Drive',url:link.href});
@@ -5395,7 +5406,9 @@ window.addEventListener('message',event=>{
       const c=categories[entry.kind];
       const external=entry.kind==='drive'||entry.kind==='video';
       const content=`<span class="uci-search-icon ${entry.kind}" aria-hidden="true">${c.icon}</span><span class="uci-search-copy"><span class="uci-search-title-row"><span class="uci-search-title">${escape(entry.title)}</span>${entry.number?`<span class="uci-search-extension">${escape(entry.number)}</span>`:''}</span><span class="uci-search-meta"><span class="uci-search-badge ${entry.kind}">${c.label}</span><span>${escape(entry.detail)}</span></span></span><span class="uci-search-arrow" aria-hidden="true">${external?'↗':'→'}</span>`;
-      return `<li>${external
+      return `<li>${entry.kind==='respiratorio'
+        ? `<a class="uci-search-result" data-entry="${entry.id}" href="${escape(entry.url)}">${content}</a>`
+        : external
         ? `<a class="uci-search-result" data-entry="${entry.id}" href="${escape(entry.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(entry.title)} · ${c.label} · Se abre en otra pestaña">${content}</a>`
         : `<button type="button" class="uci-search-result" data-entry="${entry.id}">${content}</button>`}</li>`;
     }).join('');
@@ -5444,7 +5457,7 @@ window.addEventListener('message',event=>{
     const control=event.target.closest('.uci-search-result');
     if(!control)return;
     const entry=entries[Number(control.dataset.entry)];
-    if(!entry||entry.kind==='drive'||entry.kind==='video')return;
+    if(!entry||entry.kind==='drive'||entry.kind==='video'||entry.kind==='respiratorio')return;
     event.preventDefault();open(entry);
   });
   form.addEventListener('submit',event=>{
