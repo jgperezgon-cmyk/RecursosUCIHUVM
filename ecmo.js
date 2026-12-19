@@ -59,8 +59,8 @@
     </section>
 
     <section class="ecmo-transfer-video" id="ecmo-transfer-video" aria-labelledby="ecmo-transfer-video-title" hidden>
-      <div class="ecmo-transfer-video-heading"><div><small>VÍDEO · TRASLADO</small><h4 id="ecmo-transfer-video-title">Procedimiento de traslado ECMO</h4></div><a href="https://drive.google.com/file/d/19Otm-bzQlQOjnPl7fsGJDa2SqV7FBp5l/view?usp=drive_link" target="_blank" rel="noopener">Abrir en Drive ↗</a></div>
-      <div class="ecmo-transfer-video-frame ecmo-transfer-inline"><iframe data-src="https://drive.google.com/file/d/19Otm-bzQlQOjnPl7fsGJDa2SqV7FBp5l/preview" title="Vídeo del procedimiento de traslado ECMO" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="ecmo-transfer-video-heading"><div><small>VÍDEO · TRASLADO</small><h4 id="ecmo-transfer-video-title">Procedimiento de traslado ECMO</h4></div><a href="https://drive.google.com/file/d/194df9FfeECkutIpkh8Ub5oPjWVZXkFFR/view?usp=drive_link" target="_blank" rel="noopener">Abrir en Drive ↗</a></div>
+      <div class="ecmo-transfer-video-frame ecmo-transfer-inline"><iframe data-src="https://drive.google.com/file/d/194df9FfeECkutIpkh8Ub5oPjWVZXkFFR/preview" title="Vídeo del procedimiento de traslado ECMO" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       <button type="button" class="ecmo-transfer-mobile" data-transfer-open aria-label="Abrir el vídeo de traslado ECMO"><img src="assets/traslado-ecmo-poster.jpg" width="960" height="540" alt="" loading="lazy"><span class="ecmo-transfer-play" aria-hidden="true">▶</span><span class="ecmo-transfer-play-label">Reproducir vídeo</span></button>
     </section>
     <div class="ecmo-cards" id="ecmo-cards"></div>
@@ -83,7 +83,7 @@
   document.body.append(hemofilterDialog);
   const transferDialog=document.createElement('dialog');transferDialog.id='ecmo-transfer-dialog';
   transferDialog.setAttribute('aria-labelledby','ecmo-transfer-dialog-title');
-  transferDialog.innerHTML=`<div class="ecmo-transfer-dialog-head"><h2 id="ecmo-transfer-dialog-title">Traslado ECMO</h2><button type="button" data-transfer-close aria-label="Cerrar vídeo">Cerrar <span aria-hidden="true">×</span></button></div><div class="ecmo-transfer-dialog-player"><iframe data-src="https://drive.google.com/file/d/19Otm-bzQlQOjnPl7fsGJDa2SqV7FBp5l/preview" title="Vídeo del procedimiento de traslado ECMO en Drive" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+  transferDialog.innerHTML=`<div class="ecmo-transfer-dialog-head"><h2 id="ecmo-transfer-dialog-title">Traslado ECMO</h2><button type="button" data-transfer-close aria-label="Cerrar vídeo">Cerrar <span aria-hidden="true">×</span></button></div><div class="ecmo-transfer-dialog-player"><iframe data-src="https://drive.google.com/file/d/194df9FfeECkutIpkh8Ub5oPjWVZXkFFR/preview" title="Vídeo del procedimiento de traslado ECMO en Drive" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
   document.body.append(transferDialog);
   let selected='cuidados', selectedCard=null, activeModal=null;
   const tabs=[['cuidados','Cuidados','CUIDADOS DE ENFERMERÍA'],['maquinas','Máquinas','CONOCER LAS MÁQUINAS'],['incidencias','Incidencias','COMPLICACIONES DEL SISTEMA'],['traslado','Traslado','ANTES DE SALIR']];
