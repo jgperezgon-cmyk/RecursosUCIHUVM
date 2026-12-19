@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dispositivos respiratorios · UCI HUVM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#163a4a">
+<style>
+:root{
+  --bg:#f5f7f9; --surface:#ffffff; --surface-2:#e8f2f5; --ink:#17232b; --muted:#64727a; --line:#d9e2e7;
+  --petrol:#163a4a; --blue:#246b82; --navy:#163a4a; --navy-ink:#ffffff; --teal:#246b82; --accent-soft:#e8f2f5;
+  --warn:#fff4cc; --warn-ink:#5c4400; --warn-line:#e0a100;
+  --shadow:0 7px 22px rgba(22,58,74,.06); --shadow-hover:0 10px 30px rgba(22,58,74,.1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.brand b,.tile b,.dev b,.hit b{font-family:Manrope,Inter,system-ui,sans-serif;letter-spacing:-.02em}
+button{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--petrol)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--petrol);color:#fff;box-shadow:0 2px 10px rgba(22,58,74,.18)}
+.top .row{display:flex;align-items:center;gap:10px;min-height:58px}
+.home-link{color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 12px;white-space:nowrap;flex:none}
+.home-link:hover{background:rgba(255,255,255,.2)}
+.back{border:0;background:rgba(255,255,255,.14);color:#fff;width:40px;height:40px;border-radius:12px;font-size:22px;cursor:pointer;display:none;flex:none}
+.back:focus-visible,.tile:focus-visible,.dev:focus-visible,.zoom:focus-visible,.hit:focus-visible,input:focus-visible,.crumb a:focus-visible,.home-link:focus-visible{outline:3px solid #7cc4d6;outline-offset:2px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.brand img{height:30px;width:auto;flex:none;background:#fff;border-radius:8px;padding:3px}
+.brand b{font-size:16px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.brand small{display:block;color:#bcd3dc;font-weight:500;font-size:12px;font-family:Inter,system-ui,sans-serif;letter-spacing:0}
+.search{padding:0 0 12px}
+.search input{width:100%;padding:12px 14px 12px 42px;border-radius:12px;border:1px solid transparent;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364727a' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-4-4'/></svg>") no-repeat 13px 50%;color:var(--ink);font-size:16px}
+main{padding:20px 0 40px}
+h1{font-size:23px;margin:4px 0 4px;color:var(--petrol)}
+.lead{color:var(--muted);margin:0 0 16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.tile{text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:17px;padding:16px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:#b8cbd3;border-top-color:var(--blue)}
+.tile b{font-size:16px;line-height:1.25;color:var(--petrol)}
+.tile span{font-size:12px;color:var(--muted);font-weight:600}
+.list{display:grid;gap:10px}
+.dev{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:15px;padding:10px;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s ease,box-shadow .15s ease}
+.dev:hover{border-color:#b8cbd3;box-shadow:var(--shadow-hover)}
+.dev img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:none;background:var(--surface-2)}
+.dev b{display:block;font-size:16px;color:var(--petrol)}
+.dev small{color:var(--muted);font-size:12px}
+.dev .go{margin-left:auto;color:var(--blue);font-size:22px}
+.crumb{font-size:13px;color:var(--muted);margin:0 0 4px}
+.crumb a{color:var(--blue);text-decoration:none;font-weight:700}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:17px;margin:0 0 16px;overflow:hidden;box-shadow:var(--shadow)}
+.step h2{font-size:15px;margin:0;padding:13px 14px 0;color:var(--petrol);font-weight:700}
+.zoom{display:block;width:100%;border:0;background:none;padding:10px;cursor:zoom-in;position:relative}
+.zoom img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.zoom i{position:absolute;right:20px;bottom:20px;background:rgba(22,58,74,.85);color:#fff;font-style:normal;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px}
+.mat{padding:2px 14px 12px}
+.mat h3,.txt h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 8px;font-family:Inter,system-ui,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{background:var(--surface-2);color:var(--petrol);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700}
+.key{margin:0 14px 14px;background:var(--warn);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:13px;padding:10px 14px}
+.key h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;font-family:Inter,system-ui,sans-serif}
+.key ul{margin:0;padding-left:20px}
+.key li{margin:2px 0;font-size:14px}
+.txt{padding:0 14px 14px;font-size:15px}
+.txt p{margin:0 0 8px}
+.txt .sub{font-weight:700;margin-top:10px;color:var(--petrol)}
+.pill{display:inline-block;background:var(--surface-2);color:var(--blue);padding:2px 9px;border-radius:99px;font-size:12px;font-weight:800;margin-right:6px}
+.hit{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;cursor:pointer;box-shadow:var(--shadow)}
+.hit b{display:block;color:var(--petrol)}
+.hit small{color:var(--muted)}
+.empty{color:var(--muted);padding:24px 0;text-align:center}
+.credit{margin:28px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,26,33,.95);display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb .bar{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px));color:#fff}
+.lb .bar span{flex:1;font-size:14px;opacity:.85}
+.lb button{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:15px}
+.lb .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.lb img{display:block;width:100%;height:auto;margin:auto;max-width:none}
+.lb.big img{width:230%}
+@media(min-width:900px){.lb img{width:auto;max-width:100%;max-height:100%;margin:0 auto}.lb.big img{max-width:none;max-height:none;width:200%}}
+@media print{header.top,.lb{display:none}.step{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="row">
+      <button class="back" id="back" aria-label="Volver">‹</button>
+      <div class="brand"><img src="assets/dispositivos/logo-uci.png" alt="UCI HUM"><b>Dispositivos ventilatorios en UCI<small>Guía rápida de material y montaje</small></b></div>
+      <a class="home-link" href="index.html">← Portada</a>
+    </div>
+    <div class="search" id="searchbox"><input id="q" type="search" placeholder="Buscar: Airvo, Carina, filtro, Hersill…" aria-label="Buscar" autocomplete="off"></div>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <div class="bar"><span id="lbt"></span><button id="lbz">Ampliar</button><button id="lbc">Cerrar ✕</button></div>
+  <div class="sc"><img id="lbi" alt=""></div>
+</div>
+
+<script>
+/* Contenido tomado literalmente de la presentación "TEMA 6" (Unidad de Cuidados Intensivos del HUVM). */
+const HUM_TXT=["Cámara de humidificación.","Cable de temperatura que conecta las 2 puntas (proximal y distal) en la rama inspiratoria.","Alambre calefactor que conecta al circuito del paciente en rama inspiratoria. Tiene clavija de 2 ORIFICOS y 3 ORIFICIOS."];
+const HUM=[
+ {img:"s11",t:"Humidificación activa: conectores, sensores y cables",text:HUM_TXT},
+];
+const S=[
+{id:"capno",t:"Capnografía",dev:[
+ {id:"capno-gen",t:"Generalidades",steps:[{img:"s04",t:"Capnógrafo",text:["Funcionamiento del Capnógrafo","Mide el dióxido de carbono exhalado (EtCO2), ofreciendo un valor numérico y una onda gráfica.","Complementa la pulsioximetría al analizar la ventilación del paciente de forma directa y continua.","Importancia en la Evaluación Respiratoria","Proporciona una evaluación precisa y fiable de la calidad de la función respiratoria en tiempo real.","Es crucial para analizar la ventilación del paciente, independientemente de si está intubado o no."]}]},
+ {id:"capno-int",t:"Paciente intubado",steps:[
+  {img:"s05",t:"Capnógrafo para monitorización Paciente Intubado",text:["Existen diferentes formas de conectar esta monitorización:","Monitor Independiente","Monitor de CO2 MEDTRONIC Capnostream 35","Se conecta una línea de muestreo de CO2 al circuito del respirador."]},
+  {img:"s06",t:"Módulo del Monitor de Cabecera",text:["Monitor de cabecera (a), módulo (b),que se ensambla en monitor de cabecera (a), línea de muestreo De CO2 (d). Adaptador línea del respirador (e) y trampa de agua (c). Ésta última para proteger al equipo."]}]},
+ {id:"capno-no",t:"Paciente no intubado",steps:[{img:"s07",t:"Capnógrafo para monitorización Paciente No Intubado",text:["Conexión No Invasiva","Para pacientes no intubados con respiración espontánea.","Se emplean gafas nasales especiales para capnografía.","Permite monitorizar el EtCO2 y administrar oxígeno suplementario simultáneamente.","Gafas nasales de Capnografía (a), permiten la monitorización del dióxido de carbono exhalado en pacientes no intubados al tiempo que permite administrar oxígeno suplementario (b) si el paciente lo precisara. Conectada desde el paciente al Monitor de Capnografía (c)."]}]}
+]},
+{id:"onaf",t:"ONAF",dev:[
+ {id:"onaf-airvo",t:"Airvo",steps:[{img:"s09",t:"ONAF Airvo",mat:["AIRVO","TUBULADURA CON CÁMARA HUMIDIFICADORA","GAFAS ONAF","AGUA","ALARGADERA"]}]},
+ {id:"onaf-servo",t:"Servo-Air",steps:[
+  {img:"s10",t:"ONAF con Servo-Air",mat:["SERVO-AIR","BASE HUMIFICADORA","TUBULADURA","GAFAS ONAF","AGUA","FILTRO"],key:["EN ONAF DESCONECTAR RAMA BLANCA.","CONECTAR SONDA TEMPERATURA.","CONECTAR CABLE CALEFACTOR. (SÓLO CLAVIJA DE 3 ORIFICIOS)","Cables adaptadores para las bases humidificadoras. “OJO NO TIRAR”"]},
+  {img:"s11",t:"Humidificación activa: conectores, sensores y cables",text:HUM_TXT},
+  {img:"s12",t:"Humidificación activa: una sola rama, conexión"}]},
+ {id:"onaf-vmi",t:"Aparatos de VMI",steps:[
+  {img:"s13",t:"ONAF con aparatos de VMI",mat:["BASE HUMIFICADORA","2 OPCIONES DE TUBULADURAS","GAFAS ONAF","AGUA"],key:["ONAF: DESCONECTAR RAMA BLANCA.","CONECTAR SONDA DE TEMPERATURA.","CONECTAR CABLE CALEFACTOR. (SÓLO CLAVIJA DE 3 ORIFICIOS)","Cables adaptadores para las bases humidificadoras. “OJO NO TIRAR”"]},
+  {img:"s11",t:"Humidificación activa: conectores, sensores y cables",text:HUM_TXT},
+  {img:"s15",t:"Humidificación activa: una sola rama, conexión"}]}
+]},
+{id:"vmni-sin",t:"VMNI sin humidificación activa",dev:[
+ {id:"vs-carina",t:"Carina",steps:[{img:"s17",t:"VMNI sin humidificación activa · Carina",mat:["DRAGÜER CARINA","TUBULADURA CON VÁLVULA ESPIRATORIA Y FILTRO ANTIBACTERIANO","MASCARILLA VÁLVULA ANTIASFIXIA Y HUMIDIFICADOR PASIVO","GUSANO"]}]},
+ {id:"vs-servo",t:"Servo-air",steps:[{img:"s18",t:"VMNI sin humidificación activa · Servo-air"}]},
+ {id:"vs-trilogy",t:"Trilogy",steps:[{img:"s19",t:"VMNI sin humidificación activa · Trilogy",mat:["TRILOGY EV 300","TUBULADURA CON VÁLVULA ESPIRATORIA Y FILTRO ANTIBACTERIANO","MASCARILLA CON VÁLVULA ANTIASFIXIA Y HUMIDIFICADOR PASIVO"]}]}
+]},
+{id:"vmni-con",t:"VMNI con humidificación activa",dev:[
+ {id:"vc-carina",t:"Carina",steps:[
+  {img:"s21",t:"VMNI con humidificación activa · Carina",mat:["BASE HUMIFICADORA","TUBULADURA","MASCARILLAS / VÁLVULA ANTI-ASFIXIA","AGUA","FILTRO"],key:["CONECTAR SONDA DE TEMPERATURA.","CONECTAR CABLE DE CALEFACTOR. (SÓLO CLAVIJA DE 3 ORIFICIOS)","Cables adaptadores para las bases humidificadoras. “OJO NO TIRAR”"]},
+  {img:"s11",t:"Humidificación activa: conectores, sensores y cables",text:HUM_TXT},
+  {img:"s12",t:"Humidificación activa: una sola rama, conexión"}]},
+ {id:"vc-servo",t:"Servo-air",steps:[
+  {img:"s24",t:"VMNI con humidificación activa · Servo-air",mat:["BASE HUMIFICADORA","TUBULADURAS","MASCARILLAS SIN VÁLVULA ANTIASFIXIA","AGUA","FILTRO","BIPAP"],key:["BIPAP: CONECTAR 2 RAMAS.","CONECTAR SONDA TEMPERATURA.","Cables adaptadores para las bases humidificadoras. “OJO NO TIRAR”"]},
+  {img:"s25",t:"Humidificación activa: conectores, sensores y cables",text:HUM_TXT},
+  {img:"s26",t:"Humidificación activa: doble rama, conexión"}]},
+ {id:"vc-vmi",t:"Con aparato de VMI",steps:[
+  {img:"s27",t:"VMNI con aparato de VMI · con humidificación activa",mat:["BASE HUMIFICADORA","DOS OPCIONES DE TUBULADURAS","MASCARILLAS SIN VÁLVULA ANTIASFIXIA","AGUA","FILTRO","BIPAP"],key:["BIPAP: CONECTAR 2 RAMAS.","CONECTAR SONDA TEMPERATURA.","Cables adaptadores para las bases humidificadoras. “OJO NO TIRAR”"]},
+  {img:"s28",t:"Humidificación activa: conectores, sensores y cables",text:HUM_TXT},
+  {img:"s26",t:"Humidificación activa: doble rama, conexión"}]}
+]},
+{id:"vmi",t:"VMI",dev:[
+ {id:"vmi-sin",t:"Sin humidificación activa",steps:[{img:"s31",t:"VMI sin humidificación activa",mat:["TET","FILTRO ANTIBACTERIANO"]}]},
+ {id:"vmi-con",t:"Con humidificación activa",steps:[
+  {img:"s32",t:"VMI con humidificación activa",mat:["BASE HUMIDIFICADORA","TUBULADURA DOBLE RAMA","TET","AGUA","FILTRO ANTIBACTERIANO"],key:["Cables adaptadores para las bases humidificadoras. “OJO NO TIRAR”"]},
+  {img:"s33",t:"Humidificación activa con VMI: conectores, sensores y cables",text:HUM_TXT},
+  {img:"s26",t:"Humidificación activa: doble rama, conexión"}]}
+]},
+{id:"nebu",t:"Nebulizador Aerogen / Aeroneb",dev:[
+ {id:"n-gen",t:"Generalidades",steps:[
+  {img:"s36",t:"Nebulizador Aerogen/Aeroneb",text:["Dispositivo que permite la administración de fármacos por vía inhalatoria desde pacientes conectado a VMI, VMNI, Oxigenoterapia de alto fliujo o a través de una simple mascarilla.","Administración Ininterrumpida","Administración de fármacos sin desconectar el circuito respiratorio, manteniendo el soporte ventilatorio.","Permite la recarga y administración (intermitente o continua) sin alterar los parámetros de ventilación."]},
+  {img:"s37",t:"Componentes clave",text:["Reutilizables: Generador.(a) · Cable del generador.(b) · Pieza en T.(c) · Requiere limpieza y esterilización para su uso posterior.","Desechable: Microbomba de nebulización / Cazoleta de malla vibratoria.(d)"]}]},
+ {id:"n-masc",t:"Con mascarilla",steps:[{img:"s38",t:"Con mascarilla"}]},
+ {id:"n-onaf",t:"Con ONAF",steps:[
+  {img:"s39",t:"Con ONAF"},
+  {img:"s40",t:"Con ONAF Airvo",text:["Kit conexión Aerogen Solo para AIRVO (Sistema alto flujo).","Este dispositivo permite el modo de administración (intermitente-30 minutos o continua).","Durante el funcionamiento, no requiere ninguna modificación de los parámetros de ventilación y permite la recarga de medicamentos sin interrumpir el soporte respiratorio."]}]},
+ {id:"n-vmni",t:"Ventilación no invasiva",steps:[{img:"s41",t:"Ventilación no invasiva"}]},
+ {id:"n-hum",t:"Con humidificación activa/pasiva",steps:[{img:"s42",t:"Con humidificación activa/pasiva"}]},
+ {id:"n-care",t:"Carescape y Maquet",steps:[{img:"s43",t:"Aerosolterapia con Carescape y Maquet",text:["Integración con Dispositivos Aerogen","El respirador Carescape incorpora directamente el cable generador(e) esencial para el uso de dispositivos Aerogen, simplificando su conexión y operatividad.","Esta integración asegura la administración continua de medicamentos inhalados, evitando la desconexión del circuito y manteniendo el soporte ventilatorio.","Adaptación para Maquet en VMI y VMNI. Piezas Esenciales","Al respirador Maquet se le puede adaptar el cable del generador del Aeroneb (f).","En este caso, tan sólo se necesita la pieza en T(c) y la micro bomba de nebulización o Cazoleta de malla vibratoria(d)(ver pág anterior).","Nebulizador/Generador · Cable Generador · Pieza en T · MicroBomba / Cazoleta"]}]}
+]},
+{id:"traslados",t:"Traslados",dev:[
+ {id:"t-onaf",t:"ONAF",steps:[{img:"s45",t:"Traslado con ONAF · Respirador de transporte Hersill"}]},
+ {id:"t-carina",t:"VMNI Carina",steps:[{img:"s46",t:"Traslado con VMNI Carina",mat:["DRAGÜER CARINA","TUBULADURA CON VÁLVULA ESPIRATORIA Y FILTRO ANTIBACTERIANO","MASCARILLA CON VÁLVULA ANTIASFIXIA Y HUMIDIFICADOR PASIVO","2 BALAS DE OXÍGENO"]}]},
+ {id:"t-ve300",t:"VMI Oxylog VE 300",steps:[{img:"s47",t:"Traslado con VMI Oxilog VE 300",mat:["RESPIRADOR OXYLOG VE 300","TUBULADURA SILICONA REUTILIZABLE","TUBULADURA DESECHABLE","FILTRO","MALETÍN TRASLADO"]},{img:"s50",t:"Recuerda: respiradores de traslado"}]},
+ {id:"t-3000",t:"VMI Oxylog 3000",steps:[{img:"s48",t:"Respirador Oxylog 3000",mat:["RESPIRADOR OXYLOG 3000","TUBULADURA REUTILIZABLE","TUBULADURA DESECHABLE","FILTRO","MALETÍN TRASLADO"]},{img:"s50",t:"Recuerda: respiradores de traslado"}]},
+ {id:"t-hersill",t:"VMI Hersill",steps:[{img:"s49",t:"Traslado con VMI Hersill",mat:["RESPIRADOR HERSILL","TUBULADURA HERSILL (DESECHABLE)","FILTRO","MALETÍN TRASLADO"]},{img:"s50",t:"Recuerda: respiradores de traslado"}]}
+]}
+];
+
+const IMG={"s24": "assets/dispositivos/s24.jpg", "s46": "assets/dispositivos/s46.jpg", "s45": "assets/dispositivos/s45.jpg", "s17": "assets/dispositivos/s17.jpg", "s41": "assets/dispositivos/s41.jpg", "s33": "assets/dispositivos/s33.jpg", "s40": "assets/dispositivos/s40.jpg", "s38": "assets/dispositivos/s38.jpg", "s37": "assets/dispositivos/s37.jpg", "s49": "assets/dispositivos/s49.jpg", "s05": "assets/dispositivos/s05.jpg", "s31": "assets/dispositivos/s31.jpg", "s42": "assets/dispositivos/s42.jpg", "s50": "assets/dispositivos/s50.jpg", "s26": "assets/dispositivos/s26.jpg", "s48": "assets/dispositivos/s48.jpg", "s12": "assets/dispositivos/s12.jpg", "s19": "assets/dispositivos/s19.jpg", "s18": "assets/dispositivos/s18.jpg", "s43": "assets/dispositivos/s43.jpg", "s06": "assets/dispositivos/s06.jpg", "s27": "assets/dispositivos/s27.jpg", "s39": "assets/dispositivos/s39.jpg", "s15": "assets/dispositivos/s15.jpg", "s25": "assets/dispositivos/s25.jpg", "s13": "assets/dispositivos/s13.jpg", "s21": "assets/dispositivos/s21.jpg", "s28": "assets/dispositivos/s28.jpg", "s47": "assets/dispositivos/s47.jpg", "s04": "assets/dispositivos/s04.jpg", "s36": "assets/dispositivos/s36.jpg", "s10": "assets/dispositivos/s10.jpg", "s32": "assets/dispositivos/s32.jpg", "s07": "assets/dispositivos/s07.jpg", "s34": "assets/dispositivos/s34.jpg", "s11": "assets/dispositivos/s11.jpg", "s09": "assets/dispositivos/s09.jpg"};
+const $=s=>document.querySelector(s), app=$('#app');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sec=id=>S.find(s=>s.id===id);
+const idx=[];
+S.forEach(s=>s.dev.forEach(d=>{
+  const parts=[s.t,d.t];
+  d.steps.forEach(st=>{parts.push(st.t,...(st.mat||[]),...(st.key||[]),...(st.text||[]))});
+  idx.push({s,d,hay:norm(parts.join(' | '))});
+}));
+
+function home(){
+  $('#back').style.display='none'; $('#searchbox').style.display='';
+  app.innerHTML=`<h1>¿Qué necesitas montar?</h1><p class="lead">Elige el tipo de soporte o busca el dispositivo. Cada ficha muestra el material y el montaje.</p>
+  <div class="grid">${S.map(s=>`<button class="tile ${s.rec?'rec':''}" data-go="#${s.id}"><b>${esc(s.t)}</b><span>${s.dev.length>1?s.dev.length+' opciones':'Ver'}</span></button>`).join('')}</div><p class="credit">Guía elaborada por Paco Arroyo · Contenido de la presentación «Tema 6» de la UCI del HUVM</p>`;
+}
+function section(id){
+  const s=sec(id); if(!s) return home();
+  $('#back').style.display='block'; $('#searchbox').style.display='none';
+  app.innerHTML=`<p class="crumb"><a href="#inicio">Inicio</a></p><h1>${esc(s.t)}</h1><p class="lead">Elige el dispositivo.</p>
+  <div class="list">${s.dev.map(d=>`<button class="dev" data-go="#${d.id}"><img loading="lazy" src="${IMG[d.steps[0].img]}" alt=""><span><b>${esc(d.t)}</b><small>${d.steps.length>1?d.steps.length+' pasos':'1 ficha'}</small></span><span class="go">›</span></button>`).join('')}</div>`;
+  if(s.dev.length===1) location.replace(`#${s.dev[0].id}`);
+}
+function device(sid,did){
+  const s=sec(sid), d=s&&s.dev.find(x=>x.id===did); if(!d) return home();
+  $('#back').style.display='block'; $('#searchbox').style.display='none';
+  const multi=d.steps.length>1;
+  app.innerHTML=`<p class="crumb"><a href="#inicio">Inicio</a> › <a href="#${s.id}">${esc(s.t)}</a></p><h1>${esc(d.t)}</h1>
+  ${d.steps.map((st,i)=>`<section class="step"><h2>${multi?`<span class="pill">${i+1}/${d.steps.length}</span>`:''}${esc(st.t)}</h2>
+  <button class="zoom" data-zoom="${st.img}" data-t="${esc(st.t)}" aria-label="Ampliar: ${esc(st.t)}"><img src="${IMG[st.img]}" alt="${esc(st.t)}"><i>Ampliar</i></button>
+  </section>`).join('')}`;
+}
+function results(q){
+  const n=norm(q.trim()); if(!n) return home();
+  const words=n.split(/\s+/);
+  const r=idx.filter(x=>words.every(w=>x.hay.includes(w)));
+  $('#back').style.display='none';
+  app.innerHTML=`<h1>${r.length} resultado${r.length===1?'':'s'}</h1>`+(r.length?`<div class="list">${r.map(x=>`<button class="hit" data-go="#${x.d.id}"><b>${esc(x.d.t)}</b><small>${esc(x.s.t)}</small></button>`).join('')}</div>`:`<p class="empty">Nada con “${esc(q)}”. Prueba con otra palabra (p. ej. «filtro», «Carina», «Hersill»).</p>`);
+}
+function route(){
+  const h=decodeURIComponent(location.hash.replace(/^#/,''));
+  $('#q').value=''; window.scrollTo(0,0);
+  if(sec(h)) return section(h);
+  for(const s of S){ if(s.dev.some(d=>d.id===h)) return device(s.id,h); }
+  home();
+}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g){location.hash=g.dataset.go;return}
+  const z=e.target.closest('[data-zoom]'); if(z){openLb(z.dataset.zoom,z.dataset.t)}
+});
+$('#back').onclick=()=>{const h=location.hash.replace(/^#/,'');const s=S.find(x=>x.dev.some(d=>d.id===h));location.hash=(s&&s.dev.length>1)?s.id:'inicio'};
+$('#q').addEventListener('input',e=>results(e.target.value));
+/* lightbox */
+const lb=$('#lb');
+function openLb(img,t){$('#lbi').src=IMG[img];$('#lbi').alt=t;$('#lbt').textContent=t;lb.classList.remove('big');$('#lbz').textContent='Ampliar';lb.classList.add('on');$('#lbc').focus()}
+function closeLb(){lb.classList.remove('on')}
+$('#lbc').onclick=closeLb;
+$('#lbz').onclick=()=>{const b=lb.classList.toggle('big');$('#lbz').textContent=b?'Ajustar':'Ampliar'};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+route();
+</script>
+
+</body>
+</html>
