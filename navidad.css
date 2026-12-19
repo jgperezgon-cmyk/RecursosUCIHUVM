@@ -1,0 +1,235 @@
+/* Recursos UCI HUVM · Decoración estacional de Navidad (20 dic – 6 ene, Europe/Madrid) */
+.uci-christmas-decoration{display:none}
+html.uci-christmas #landing>.v35-hero{
+  border-color:#c9dde7;
+  box-shadow:0 12px 32px rgba(22,58,74,.14),0 0 0 2px #f6f1e4;
+}
+html.uci-christmas .uci-christmas-decoration{
+  display:block;
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  user-select:none;
+  overflow:hidden;
+  border-radius:inherit;
+}
+
+/* Warm fairy-light garland along the top edge of the hero banner */
+.uci-christmas-lights{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:28px;
+  z-index:1;
+  opacity:.92;
+  filter:drop-shadow(0 1px 2px rgba(22,58,74,.22));
+}
+.uci-christmas-lights-side{
+  position:absolute;
+  top:6px;
+  bottom:6px;
+  width:22px;
+  height:calc(100% - 12px);
+  z-index:1;
+  opacity:.92;
+  filter:drop-shadow(0 1px 2px rgba(22,58,74,.22));
+}
+.uci-christmas-lights-left{left:0}
+.uci-christmas-lights-right{right:0;transform:scaleX(-1)}
+.uci-christmas-bulb{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:uci-light-twinkle 3.2s ease-in-out infinite;
+}
+.uci-christmas-bulb.b2{animation-delay:-1.1s;animation-duration:3.8s}
+.uci-christmas-bulb.b3{animation-delay:-2.1s;animation-duration:2.9s}
+.uci-christmas-bulb.b4{animation-delay:-.6s;animation-duration:4.1s}
+@keyframes uci-light-twinkle{
+  0%,100%{opacity:.98;transform:scale(1)}
+  50%{opacity:.58;transform:scale(.92)}
+}
+
+/* Portal de Belén in the bottom-right corner of the hero banner */
+.uci-christmas-belen{
+  position:absolute;
+  right:16px;
+  bottom:22px;
+  width:112px;
+  height:83px;
+  z-index:2;
+  filter:drop-shadow(0 3px 6px rgba(22,58,74,.24));
+}
+@media(max-width:700px){
+  .uci-christmas-belen{right:8px;bottom:auto;top:calc(52% - 50px);width:74px;height:55px}
+  .uci-christmas-lights{height:21px}
+  .uci-christmas-lights-side{width:17px}
+}
+
+/* Surrounding homepage winter/Christmas scene */
+.uci-christmas-scene{display:none}
+html.uci-christmas #landing{
+  position:relative;
+  background:linear-gradient(155deg,rgba(235,246,252,.52),rgba(255,250,240,.34) 70%);
+  border-radius:26px;
+}
+html.uci-christmas #landing>.v35-grid>.v35-tile{
+  border-color:#d3e2ea;
+  box-shadow:0 3px 15px rgba(22,58,74,.06);
+}
+html.uci-christmas #landing>.v35-grid>.v35-tile:nth-child(3n){
+  border-color:#e6dcc8;
+}
+html.uci-christmas .uci-christmas-scene{
+  display:block;
+  position:fixed;
+  inset:0;
+  z-index:14;
+  overflow:hidden;
+  pointer-events:none;
+  user-select:none;
+  transition:opacity .25s ease;
+}
+.uci-christmas-scene svg{display:block;overflow:visible}
+
+/* Pine & holly corner branches with gently swaying ornaments */
+.uci-christmas-corner{
+  position:absolute;
+  top:0;
+  left:0;
+  width:176px;
+  height:196px;
+  opacity:.92;
+  filter:drop-shadow(0 3px 6px rgba(22,58,74,.12));
+}
+.uci-christmas-corner-right{
+  left:auto;
+  right:0;
+  width:156px;
+  height:174px;
+  transform:scaleX(-1);
+  opacity:.86;
+}
+.uci-christmas-ornament{
+  transform-origin:112px 46px;
+  animation:uci-ornament-sway 7.5s ease-in-out infinite;
+}
+.uci-christmas-ornament-alt{
+  transform-origin:66px 76px;
+  animation:uci-ornament-sway 9.2s ease-in-out -3s infinite;
+}
+@keyframes uci-ornament-sway{
+  0%,100%{transform:rotate(-3.5deg)}
+  50%{transform:rotate(3.5deg)}
+}
+
+/* Twinkling golden Estrella de Oriente with comet tail in upper-right margin */
+.uci-christmas-star{
+  position:absolute;
+  right:max(14px,calc((100vw - 1100px)/4 - 44px));
+  top:184px;
+  width:84px;
+  opacity:.92;
+  filter:drop-shadow(0 2px 6px rgba(212,163,62,.35));
+  animation:uci-star-twinkle 4.8s ease-in-out infinite;
+}
+@keyframes uci-star-twinkle{
+  0%,100%{opacity:.95;transform:scale(1) rotate(0deg)}
+  50%{opacity:.68;transform:scale(.95) rotate(2deg)}
+}
+
+/* Soft falling snowflakes strictly in side margins */
+.uci-christmas-flake{
+  position:absolute;
+  top:-40px;
+  width:22px;
+  color:#7caac4;
+  opacity:.72;
+  filter:drop-shadow(0 1px 1px rgba(255,255,255,.85));
+  animation:uci-snow-fall 18s linear infinite;
+  will-change:transform,opacity;
+}
+.uci-christmas-flake svg{width:100%;height:auto}
+.uci-christmas-flake.alt{color:#95bed5}
+.uci-christmas-flake-1{left:1.5%;width:23px;animation-duration:19s;animation-delay:-4s}
+.uci-christmas-flake-2{left:5.2%;width:15px;animation-duration:15s;animation-delay:-11s;opacity:.62}
+.uci-christmas-flake-3{left:7.4%;width:18px;animation-duration:23s;animation-delay:-7s;opacity:.6}
+.uci-christmas-flake-4{left:3.4%;width:13px;animation-duration:17s;animation-delay:-14s;opacity:.55}
+.uci-christmas-flake-5{left:92.5%;width:22px;animation-duration:21s;animation-delay:-9s}
+.uci-christmas-flake-6{left:96.2%;width:15px;animation-duration:16s;animation-delay:-2s;opacity:.62}
+.uci-christmas-flake-7{left:90.8%;width:17px;animation-duration:24s;animation-delay:-15s;opacity:.58}
+.uci-christmas-flake-8{left:94.6%;width:13px;animation-duration:14s;animation-delay:-6s;opacity:.52}
+.uci-christmas-flake-9{display:none}
+.uci-christmas-flake-10{display:none}
+
+@keyframes uci-snow-fall{
+  0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}
+  10%{opacity:1}
+  50%{transform:translate3d(14px,52vh,0) rotate(120deg)}
+  90%{opacity:.95}
+  100%{transform:translate3d(-10px,108vh,0) rotate(240deg);opacity:0}
+}
+
+/* Tres Reyes Magos en camello vignette at the bottom of the landing page */
+.uci-christmas-magi{display:none}
+html.uci-christmas .uci-christmas-magi{
+  display:block;
+  max-width:1064px;
+  margin:18px auto 0;
+  padding:0 2px;
+  pointer-events:none;
+  user-select:none;
+  transition:opacity .25s ease;
+}
+.uci-christmas-magi svg{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:108px;
+  overflow:visible;
+  border-radius:14px;
+}
+.uci-magi-star{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:uci-star-twinkle 4.2s ease-in-out infinite;
+}
+
+/* Pause and fade out while searching so focus stays on results */
+html.uci-christmas-searching .uci-christmas-scene{opacity:0}
+html.uci-christmas-searching .uci-christmas-scene *{animation-play-state:paused!important}
+html.uci-christmas-searching .uci-christmas-magi{opacity:.2}
+
+/* Medium screens */
+@media(max-width:1250px){
+  .uci-christmas-corner{width:120px;height:134px;opacity:.85}
+  .uci-christmas-corner-right{width:108px;height:120px;opacity:.8}
+  .uci-christmas-star{right:8px;top:152px;width:58px}
+  .uci-christmas-flake-3,.uci-christmas-flake-7{display:none}
+}
+
+/* Mobile screens */
+@media(max-width:700px){
+  .uci-christmas-corner{width:80px;height:90px;opacity:.84}
+  .uci-christmas-corner-right{width:72px;height:80px;opacity:.78}
+  .uci-christmas-star{right:6px;top:148px;width:46px}
+  .uci-christmas-flake-2,.uci-christmas-flake-3,.uci-christmas-flake-4,.uci-christmas-flake-6,.uci-christmas-flake-7,.uci-christmas-flake-8,.uci-christmas-flake-9,.uci-christmas-flake-10{display:none}
+  .uci-christmas-flake-1{left:0;width:15px;opacity:.58}
+  .uci-christmas-flake-5{left:auto;right:0;width:15px;opacity:.58}
+  html.uci-christmas .uci-christmas-magi{margin-top:14px}
+  .uci-christmas-magi svg{max-height:76px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .uci-christmas-scene,.uci-christmas-scene *,
+  .uci-christmas-decoration,.uci-christmas-decoration *,
+  .uci-christmas-magi,.uci-christmas-magi *{
+    animation:none!important;
+    transition:none!important;
+    will-change:auto!important;
+  }
+}
+@media print{
+  .uci-christmas-scene,.uci-christmas-decoration,.uci-christmas-magi{display:none!important}
+}
