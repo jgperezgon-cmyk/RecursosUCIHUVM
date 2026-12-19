@@ -118,7 +118,7 @@ S.forEach(s=>s.dev.forEach(d=>{
 function home(){
   $('#back').style.display='none';$('#portada').style.display=''; $('#searchbox').style.display='';$('#hubhead').style.display='';
   app.innerHTML=`<h1>¿Qué necesitas montar?</h1><p class="lead">Elige el tipo de soporte o busca el dispositivo. Cada ficha muestra el material y el montaje.</p>
-  <div class="grid">${S.map(s=>`<button class="tile ${s.rec?'rec':''}" data-go="#${s.id}"><b>${esc(s.t)}</b><span>${s.dev.length>1?s.dev.length+' opciones':'Ver'}</span></button>`).join('')}</div><p class="credit">Guía elaborada por Paco Arroyo · Contenido de la presentación «Tema 6» de la UCI del HUVM</p>`;
+  <div class="grid">${S.map(s=>`<button class="tile ${s.rec?'rec':''}" data-go="#${s.id}"><b>${esc(s.t)}</b><span>${s.dev.length>1?s.dev.length+' opciones':'Ver'}</span></button>`).join('')}</div><p class="credit">Guía elaborada por Paco Arroyo</p>`;
 }
 function section(id){
   const s=sec(id); if(!s) return home();
